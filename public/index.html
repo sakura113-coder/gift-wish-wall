@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>🎀 礼物清单许愿墙</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%80%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <!-- 漂浮装饰 -->
+  <div class="deco" aria-hidden="true">
+    <span class="blob b1"></span>
+    <span class="blob b2"></span>
+    <span class="blob b3"></span>
+    <span class="float f1">🌸</span>
+    <span class="float f2">⭐</span>
+    <span class="float f3">🍰</span>
+    <span class="float f4">💛</span>
+    <span class="float f5">🎀</span>
+  </div>
+
+  <header class="hero">
+    <h1>🎀 礼物清单许愿墙 🎀</h1>
+    <p class="subtitle">把想要的小礼物写下来，让好朋友帮你实现愿望吧～</p>
+    <div class="stats">
+      <span id="statTotal">共 0 个愿望</span>
+      <span class="dot">·</span>
+      <span id="statClaimed">已认领 0 个</span>
+    </div>
+    <button class="btn-primary" id="openWishBtn">✨ 我要许愿</button>
+  </header>
+
+  <main class="wrap">
+    <!-- 筛选 -->
+    <div class="filters" id="filters">
+      <button class="pill active" data-filter="all">全部</button>
+      <button class="pill" data-filter="open">待认领</button>
+      <button class="pill" data-filter="claimed">已认领</button>
+    </div>
+
+    <h2 class="wall-title">💝 大家的愿望墙</h2>
+
+    <!-- 愿望墙 -->
+    <section class="wall" id="wall"></section>
+
+    <!-- 空状态 -->
+    <div class="empty" id="empty" hidden>
+      <div class="empty-emoji">🎁</div>
+      <p>还没有人许愿，快来当第一个吧～<br />你许下的愿望也会出现在这里 💛</p>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <p>用 ❤️ 为小仙女们做的许愿墙 · 认领后不会显示是谁，惊喜保留到底 🤫</p>
+  </footer>
+
+  <!-- 许愿弹窗 -->
+  <div class="modal-mask" id="modalMask" hidden>
+    <div class="modal" role="dialog" aria-modal="true">
+      <button class="modal-close" id="closeWishBtn" aria-label="关闭">×</button>
+      <h2>🌟 许下一个愿望</h2>
+
+      <label class="field">
+        <span>你的昵称</span>
+        <input type="text" id="wishName" maxlength="20" placeholder="例如：小桃子" />
+      </label>
+
+      <div class="field">
+        <span>选个可爱头像</span>
+        <div class="avatar-grid" id="avatarGrid"></div>
+      </div>
+
+      <label class="field">
+        <span>想要什么礼物？</span>
+        <textarea id="wishContent" maxlength="200" rows="3" placeholder="写下你的愿望，比如：一条草莓图案的围巾～"></textarea>
+      </label>
+
+      <label class="field">
+        <span>礼物链接（选填）</span>
+        <input type="url" id="wishLink" maxlength="500" placeholder="淘宝 / 京东 等链接，方便朋友照着买" />
+      </label>
+
+      <button class="btn-primary full" id="submitWishBtn">🎀 许下愿望</button>
+    </div>
+  </div>
+
+  <!-- 撒花容器 -->
+  <div class="confetti" id="confetti" aria-hidden="true"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
